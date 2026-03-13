@@ -1,0 +1,36 @@
+{
+  "agents": [
+    {
+      "persistent_name": "Remy",
+      "role": "Lead",
+      "universe": "Ratatouille",
+      "created_at": "2026-03-13T07:44:47Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    {
+      "persistent_name": "Colette",
+      "role": "Frontend Dev",
+      "universe": "Ratatouille",
+      "created_at": "2026-03-13T07:44:47Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    {
+      "persistent_name": "Linguini",
+      "role": "Backend Dev",
+      "universe": "Ratatouille",
+      "created_at": "2026-03-13T07:44:47Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    {
+      "persistent_name": "Ego",
+      "role": "Tester",
+      "universe": "Ratatouille",
+      "created_at": "2026-03-13T07:44:47Z",
+      "legacy_named": false,
+      "status": "active"
+    }
+  ]
+}

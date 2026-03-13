@@ -1,0 +1,13 @@
+{
+  "universes": {
+    "allowlist": "all",
+    "capacity_minimum": 6
+  },
+  "rules": {
+    "one_universe_per_assignment": true,
+    "scribe_exempt": true,
+    "ralph_exempt": true,
+    "copilot_exempt": true,
+    "no_rename_on_overflow": true
+  }
+}
