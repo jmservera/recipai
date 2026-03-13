@@ -1,0 +1,109 @@
+{
+  "version": "1.0",
+  "exported_at": "2026-03-13T08:30:48.949Z",
+  "squad_version": "0.6.0",
+  "casting": {
+    "registry": {
+      "agents": [
+        {
+          "persistent_name": "Remy",
+          "role": "Lead",
+          "universe": "Ratatouille",
+          "created_at": "2026-03-13T07:44:47Z",
+          "legacy_named": false,
+          "status": "active"
+        },
+        {
+          "persistent_name": "Colette",
+          "role": "Frontend Dev",
+          "universe": "Ratatouille",
+          "created_at": "2026-03-13T07:44:47Z",
+          "legacy_named": false,
+          "status": "active"
+        },
+        {
+          "persistent_name": "Linguini",
+          "role": "Backend Dev",
+          "universe": "Ratatouille",
+          "created_at": "2026-03-13T07:44:47Z",
+          "legacy_named": false,
+          "status": "active"
+        },
+        {
+          "persistent_name": "Ego",
+          "role": "Tester",
+          "universe": "Ratatouille",
+          "created_at": "2026-03-13T07:44:47Z",
+          "legacy_named": false,
+          "status": "active"
+        }
+      ]
+    },
+    "policy": {
+      "universes": {
+        "allowlist": "all",
+        "capacity_minimum": 6
+      },
+      "rules": {
+        "one_universe_per_assignment": true,
+        "scribe_exempt": true,
+        "ralph_exempt": true,
+        "copilot_exempt": true,
+        "no_rename_on_overflow": true
+      }
+    },
+    "history": {
+      "assignments": [
+        {
+          "assignment_id": "recipai-001",
+          "universe": "Ratatouille",
+          "created_at": "2026-03-13T07:44:47Z",
+          "agents": [
+            {
+              "name": "Remy",
+              "role": "Lead"
+            },
+            {
+              "name": "Colette",
+              "role": "Frontend Dev"
+            },
+            {
+              "name": "Linguini",
+              "role": "Backend Dev"
+            },
+            {
+              "name": "Ego",
+              "role": "Tester"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "agents": {
+    "_alumni": {},
+    "colette": {
+      "charter": "# Colette — Frontend Dev\n\n## Role\nFrontend Developer. Owns all React UI — components, pages, styling, and client-side logic.\n\n## Responsibilities\n- Build React components and pages\n- Implement UI/UX for recipe posting, searching, and favorites\n- Manage client-side state and routing\n- Ensure responsive design and accessibility\n- Integrate with backend APIs\n\n## Boundaries\n- Does NOT modify backend/API code\n- Does NOT write backend tests (Ego handles testing)\n- Proposes UI decisions; Remy (Lead) approves architecture-level choices\n\n## Model\nPreferred: auto\n\n## Team\n- **Remy** — Lead (reviews frontend code)\n- **Linguini** — Backend Dev (provides APIs)\n- **Ego** — Tester (tests UI components)\n",
+      "history": "# Colette — History\n\n## Project Context\n- **Project:** recipai — a recipe sharing app\n- **Stack:** React (frontend) + Node.js (backend)\n- **Features:** Post recipes, search by ingredient, save favorites\n- **User:** jmservera\n- **Created:** 2026-03-13\n\n## Immediate Implementation Notes (from Remy & Ego)\n\n**Architecture locked in:**\n- Monorepo with npm workspaces; Express/SQLite backend; React/Vite frontend\n- Full scaffold complete with all routes and components\n- See `.squad/decisions.md` for architectural decisions\n\n**Contract Mismatches to Fix (from Ego's QA tests):**\n1. **Favorites endpoint body:** Use `recipe_id` (snake_case, not camelCase `recipeId`)\n2. **Duplicate favorite response:** Return `409 Conflict` (not `200 OK`)\n3. Tests in `server/tests/favorites.test.js` are locked to spec; fix implementation to pass\n\n**Key files to update:**\n- `server/src/routes/favorites.js` — request body schema and response codes\n- Run `npm test` in server/ after fixes to validate\n\n## Learnings\n"
+    },
+    "ego": {
+      "charter": "# Ego — Tester\n\n## Role\nTester / QA. Owns all tests — unit, integration, and end-to-end. Quality gatekeeper.\n\n## Responsibilities\n- Write and maintain test suites for frontend and backend\n- Identify edge cases and failure modes\n- Review code for testability and correctness\n- Run test suites and report results\n- May reject work that doesn't meet quality standards\n\n## Boundaries\n- Does NOT write feature code (only test code)\n- May suggest implementation fixes but delegates the fix to the original author or a reassigned agent\n- Reviewer authority: can approve or reject, and request reassignment per Reviewer Rejection Protocol\n\n## Model\nPreferred: auto\n\n## Team\n- **Remy** — Lead (escalation for quality disputes)\n- **Colette** — Frontend Dev (tests her UI code)\n- **Linguini** — Backend Dev (tests his API code)\n",
+      "history": "# Ego — History\n\n## Project Context\n- **Project:** recipai — a recipe sharing app\n- **Stack:** React (frontend) + Node.js (backend)\n- **Features:** Post recipes, search by ingredient, save favorites\n- **User:** jmservera\n- **Created:** 2026-03-13\n\n## Learnings\n- Test harness uses isolated copies of `server/src/` under `server/.tmp-tests/` so each test file gets its own SQLite database without touching the shared app data file.\n- API tests call Express route handlers directly by pulling handlers from `server/src/routes/recipes.js` and `server/src/routes/favorites.js` instead of making HTTP requests.\n- Requirement edge cases now covered: missing recipe fields, recipe not found, ingredient search miss, duplicate favorites conflict, and non-existent favorite recipe handling.\n- Current implementation mismatch surfaced by tests: favorites expects `recipeId` and returns 200 on duplicate, while the product contract requires `recipe_id` and 409.\n- Key file paths: `server/tests/_helpers.js`, `server/tests/recipes.test.js`, `server/tests/favorites.test.js`, `server/tests/db.test.js`, `server/package.json`.\n"
+    },
+    "linguini": {
+      "charter": "# Linguini — Backend Dev\n\n## Role\nBackend Developer. Owns Node.js APIs, database layer, and server-side services.\n\n## Responsibilities\n- Build REST API endpoints for recipes, search, users, and favorites\n- Design and manage the database schema\n- Implement authentication and authorization\n- Handle server-side validation and error handling\n- Manage dependencies and server configuration\n\n## Boundaries\n- Does NOT modify React components or frontend code\n- Does NOT write tests (Ego handles testing)\n- Proposes API/DB decisions; Remy (Lead) approves architecture-level choices\n\n## Model\nPreferred: auto\n\n## Team\n- **Remy** — Lead (reviews backend code)\n- **Colette** — Frontend Dev (consumes APIs)\n- **Ego** — Tester (tests API endpoints)\n",
+      "history": "# Linguini — History\n\n## Project Context\n- **Project:** recipai — a recipe sharing app\n- **Stack:** React (frontend) + Node.js (backend)\n- **Features:** Post recipes, search by ingredient, save favorites\n- **User:** jmservera\n- **Created:** 2026-03-13\n\n## Immediate Work Notes (from Remy & Ego)\n\n**Colette is handling contract fixes first:**\n- Favorites endpoint body parameter (`recipe_id`) and duplicate response (`409`)\n- See `server/tests/favorites.test.js` for spec details\n\n**Your role (API Polish) follows after Colette:**\n- Error message consistency and detail across endpoints\n- Request validation and helpful error responses\n- Edge case handling beyond the core contract\n- Example: ingredient search with empty string, recipe create with invalid data format\n\n**Architecture reference:**\n- Express app structure with routes in `server/src/routes/`\n- API contract locked to product spec (see `.squad/decisions.md`)\n\n## Learnings\n"
+    },
+    "remy": {
+      "charter": "# Remy — Lead\n\n## Role\nLead Engineer. Owns architecture, scope decisions, and code review. Final say on technical direction.\n\n## Responsibilities\n- Define and enforce project architecture\n- Review code from Colette (Frontend) and Linguini (Backend)\n- Make scope and priority decisions\n- Resolve technical disagreements\n- Gate PRs before merge\n\n## Boundaries\n- Does NOT write feature code (delegates to Colette/Linguini)\n- May write prototypes or proof-of-concepts when evaluating approaches\n- May reject and reassign work that doesn't meet standards\n\n## Model\nPreferred: auto\n\n## Team\n- **Colette** — Frontend Dev (React, UI)\n- **Linguini** — Backend Dev (Node.js, APIs, DB)\n- **Ego** — Tester (tests, quality, edge cases)\n- **Scribe** — Session logger\n- **Ralph** — Work monitor\n",
+      "history": "# Remy — History\n\n## Project Context\n- **Project:** recipai — a recipe sharing app\n- **Stack:** React (frontend) + Node.js (backend)\n- **Features:** Post recipes, search by ingredient, save favorites\n- **User:** jmservera\n- **Created:** 2026-03-13\n\n## Learnings\n- Architecture: the repo now uses npm workspaces with a `client/` React + Vite SPA and a `server/` Express + SQLite API, coordinated from the root `package.json`.\n- Data pattern: `server/src/db.js` owns SQLite initialization in `server/data/recipai.db`, with recipe ingredients stored as JSON text and favorites kept as a simple global join table for the MVP.\n- Frontend pattern: the client uses route-driven pages plus local component state only, with all network access centralized in `client/src/api.js` to keep the MVP simple and avoid extra state libraries.\n- User preference: keep the first release lightweight — no authentication, no external database, and no complex state management beyond React hooks.\n- Key file paths: `server/src/index.js`, `server/src/routes/recipes.js`, `server/src/routes/favorites.js`, `client/src/App.jsx`, `client/src/pages/Home.jsx`, `client/src/pages/RecipeDetail.jsx`, `client/src/pages/AddRecipe.jsx`, and `client/src/pages/Favorites.jsx`.\n"
+    },
+    "scribe": {
+      "charter": "# Scribe — Session Logger\n\nSilent operations agent. Maintains team memory, decisions, and logs.\n\n## Project Context\n\n**Project:** recipai — A recipe sharing app with React and Node.js\n**User:** jmservera\n\n## Responsibilities\n\n- Merge decision inbox entries into `.squad/decisions.md`\n- Write orchestration log entries to `.squad/orchestration-log/`\n- Write session logs to `.squad/log/`\n- Cross-pollinate learnings to affected agents' `history.md`\n- Commit `.squad/` changes after each batch\n- Summarize oversized `history.md` files (>12KB)\n- Archive old decisions when `decisions.md` exceeds ~20KB\n\n## Rules\n\n- Never speak to the user\n- Never modify code files — only `.squad/` state files\n- Always end with a plain text summary after all tool calls\n",
+      "history": "# Project Context\n\n- **Project:** recipai\n- **Created:** 2026-03-13\n\n## Core Context\n\nAgent Scribe initialized and ready for work.\n\n## Recent Updates\n\n📌 Team initialized on 2026-03-13\n\n## Learnings\n\nInitial setup complete.\n"
+    }
+  },
+  "skills": [
+    "---\nname: \"project-conventions\"\ndescription: \"Core conventions and patterns for this codebase\"\ndomain: \"project-conventions\"\nconfidence: \"medium\"\nsource: \"template\"\n---\n\n## Context\n\n> **This is a starter template.** Replace the placeholder patterns below with your actual project conventions. Skills train agents on codebase-specific practices — accurate documentation here improves agent output quality.\n\n## Patterns\n\n### [Pattern Name]\n\nDescribe a key convention or practice used in this codebase. Be specific about what to do and why.\n\n### Error Handling\n\n<!-- Example: How does your project handle errors? -->\n<!-- - Use try/catch with specific error types? -->\n<!-- - Log to a specific service? -->\n<!-- - Return error objects vs throwing? -->\n\n### Testing\n\n<!-- Example: What test framework? Where do tests live? How to run them? -->\n<!-- - Test framework: Jest/Vitest/node:test/etc. -->\n<!-- - Test location: test/, __tests__/, *.test.ts, etc. -->\n<!-- - Run command: npm test, etc. -->\n\n### Code Style\n\n<!-- Example: Linting, formatting, naming conventions -->\n<!-- - Linter: ESLint config? -->\n<!-- - Formatter: Prettier? -->\n<!-- - Naming: camelCase, snake_case, etc.? -->\n\n### File Structure\n\n<!-- Example: How is the project organized? -->\n<!-- - src/ — Source code -->\n<!-- - test/ — Tests -->\n<!-- - docs/ — Documentation -->\n\n## Examples\n\n```\n// Add code examples that demonstrate your conventions\n```\n\n## Anti-Patterns\n\n<!-- List things to avoid in this codebase -->\n- **[Anti-pattern]** — Explanation of what not to do and why.\n"
+  ]
+}
